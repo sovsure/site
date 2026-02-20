@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sovSure — End-to-End Australian & European Data Sovereignty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --white: #ffffff; --off-white: #fafaf8; --paper: #f4f3ef;
+    --rule: #e8e6e0; --rule-dark: #d0cdc4;
+    --ink-light: #9a9690; --ink-mid: #6b6760; --ink: #2a2824; --black: #0e0d0b;
+    --gold: #b8962e; --gold-light: #d4ae4a; --gold-pale: #f5efd4;
+    --gold-rule: rgba(184,150,46,0.2); --alert: #c0392b;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--white); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; background: rgba(255,255,255,0.97); backdrop-filter: blur(16px); border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; padding: 0 4rem; height: 72px; }
+  .nav-brand { display: flex; align-items: baseline; text-decoration: none; }
+  .nav-sov { font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 1.35rem; color: var(--black); }
+  .nav-sure { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 1.35rem; color: var(--gold); }
+  .nav-sub { font-family: 'DM Mono', monospace; font-size: 0.54rem; letter-spacing: 0.14em; color: var(--ink-light); text-transform: uppercase; margin-left: 1.5rem; padding-left: 1.5rem; border-left: 1px solid var(--rule-dark); }
+  .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.8rem; font-weight: 400; letter-spacing: 0.03em; color: var(--ink-mid); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta { background: var(--black) !important; color: var(--white) !important; padding: 0.65rem 1.5rem !important; font-weight: 500 !important; letter-spacing: 0.06em !important; transition: background 0.25s !important; }
+  .nav-cta:hover { background: var(--gold) !important; }
+
+  /* ALERT BANNER */
+  .alert-banner { background: var(--black); padding: 0.85rem 4rem; display: flex; align-items: center; justify-content: center; gap: 1.25rem; margin-top: 72px; }
+  .alert-dot { width: 7px; height: 7px; background: var(--gold); border-radius: 50%; flex-shrink: 0; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.75)} }
+  .alert-banner p { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.75); }
+  .alert-banner strong { color: var(--gold-light); font-weight: 400; }
+  .alert-link { font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.12em; color: var(--gold-light); text-decoration: none; border-bottom: 1px solid rgba(212,174,74,0.4); text-transform: uppercase; flex-shrink: 0; transition: border-color 0.25s; }
+  .alert-link:hover { border-color: var(--gold-light); }
+
+  /* HERO */
+  .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; min-height: calc(100vh - 72px - 44px); }
+  .hero-left { background: var(--black); padding: 7rem 5rem 7rem 4rem; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+  .hero-left::before { content:''; position:absolute; inset:0; background-image: linear-gradient(rgba(255,255,255,0.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.018) 1px,transparent 1px); background-size:64px 64px; pointer-events:none; }
+  .hero-left::after { content:''; position:absolute; top:0; right:0; width:1px; height:100%; background:linear-gradient(to bottom,transparent,var(--gold),transparent); }
+  .hero-eyebrow { font-family:'DM Mono',monospace; font-size:0.58rem; letter-spacing:0.22em; color:var(--gold); text-transform:uppercase; display:flex; align-items:center; gap:0.75rem; margin-bottom:2.25rem; opacity:0; animation:fadeUp 0.9s ease forwards 0.2s; position:relative; z-index:1; }
+  .hero-eyebrow::before { content:''; display:block; width:28px; height:1px; background:var(--gold); }
+  .hero-title { font-family:'Playfair Display',serif; font-size:clamp(2.8rem,4.2vw,5.2rem); font-weight:400; line-height:1.08; color:var(--white); letter-spacing:-0.01em; opacity:0; animation:fadeUp 1s ease forwards 0.4s; position:relative; z-index:1; }
+  .hero-title em { font-style:italic; color:var(--gold-light); }
+  .hero-body { font-size:1rem; line-height:1.85; color:rgba(255,255,255,0.5); margin-top:2rem; max-width:440px; opacity:0; animation:fadeUp 1s ease forwards 0.6s; position:relative; z-index:1; font-weight:300; }
+  .hero-distinction { margin-top:2.5rem; padding:1.5rem 2rem; border:1px solid rgba(184,150,46,0.25); background:rgba(184,150,46,0.04); opacity:0; animation:fadeUp 1s ease forwards 0.75s; position:relative; z-index:1; }
+  .hero-distinction p { font-family:'DM Mono',monospace; font-size:0.62rem; letter-spacing:0.1em; color:rgba(255,255,255,0.5); text-transform:uppercase; line-height:1.8; }
+  .hero-distinction strong { color:var(--gold-light); font-weight:400; }
+  .hero-actions { display:flex; gap:1rem; margin-top:2.5rem; opacity:0; animation:fadeUp 1s ease forwards 0.9s; position:relative; z-index:1; flex-wrap:wrap; }
+  .btn-primary { background:var(--gold); color:var(--black); font-family:'DM Sans',sans-serif; font-size:0.78rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; padding:1rem 2rem; border:none; cursor:pointer; transition:background 0.25s,transform 0.2s; display:inline-block; }
+  .btn-primary:hover { background:var(--gold-light); transform:translateY(-1px); }
+  .btn-secondary { background:transparent; color:rgba(255,255,255,0.65); font-family:'DM Sans',sans-serif; font-size:0.78rem; font-weight:400; letter-spacing:0.06em; text-decoration:none; padding:1rem 2rem; border:1px solid rgba(255,255,255,0.18); transition:border-color 0.25s,color 0.25s; display:inline-block; }
+  .btn-secondary:hover { border-color:var(--gold); color:var(--gold-light); }
+  .hero-right { background:var(--off-white); padding:5rem 4rem 5rem 5rem; display:flex; flex-direction:column; justify-content:center; gap:1.25rem; }
+  .hcard { background:var(--white); border:1px solid var(--rule); padding:2rem 2.25rem; position:relative; opacity:0; animation:fadeIn 0.9s ease forwards; }
+  .hcard:nth-child(1){animation-delay:0.9s} .hcard:nth-child(2){animation-delay:1.05s} .hcard:nth-child(3){animation-delay:1.2s}
+  .hcard::before { content:''; position:absolute; top:0; left:0; width:3px; height:100%; background:var(--gold); }
+  .hcard-label { font-family:'DM Mono',monospace; font-size:0.52rem; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:0.6rem; }
+  .hcard-title { font-family:'Playfair Display',serif; font-size:0.95rem; font-weight:500; color:var(--ink); margin-bottom:0.4rem; }
+  .hcard-desc { font-size:0.8rem; line-height:1.7; color:var(--ink-mid); font-weight:300; }
+
+  /* TRUST BAR */
+  .trust-bar { background:var(--paper); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:1.25rem 4rem; display:flex; align-items:center; gap:2.5rem; overflow:hidden; }
+  .trust-label { font-family:'DM Mono',monospace; font-size:0.52rem; letter-spacing:0.2em; color:var(--ink-light); text-transform:uppercase; white-space:nowrap; flex-shrink:0; }
+  .trust-sep { width:1px; height:22px; background:var(--rule-dark); flex-shrink:0; }
+  .trust-items { display:flex; gap:2.5rem; flex-wrap:wrap; align-items:center; }
+  .trust-item { font-family:'DM Mono',monospace; font-size:0.58rem; letter-spacing:0.1em; color:var(--ink-mid); text-transform:uppercase; display:flex; align-items:center; gap:0.5rem; white-space:nowrap; }
+  .trust-item::before { content:''; display:block; width:4px; height:4px; background:var(--gold); border-radius:50%; }
+
+  /* SHARED SECTION STYLES */
+  .section-inner { max-width:1200px; margin:0 auto; padding:8rem 4rem; }
+  .section-label { font-family:'DM Mono',monospace; font-size:0.56rem; letter-spacing:0.22em; color:var(--gold); text-transform:uppercase; margin-bottom:0.85rem; display:flex; align-items:center; gap:0.85rem; }
+  .section-label::before { content:''; display:block; width:26px; height:1px; background:var(--gold); }
+  .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.9rem,3.2vw,3.1rem); font-weight:400; color:var(--black); letter-spacing:-0.01em; line-height:1.2; margin-bottom:0.85rem; }
+  .section-title.light { color:var(--white); }
+  .section-sub { font-size:1rem; line-height:1.8; color:var(--ink-mid); max-width:620px; font-weight:300; }
+  .section-sub.light { color:rgba(255,255,255,0.5); }
+  .gold-rule { width:100%; height:1px; background:linear-gradient(to right,transparent,var(--gold-rule),transparent); }
+  .reveal { opacity:0; transform:translateY(26px); transition:opacity 0.75s ease,transform 0.75s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeIn { from{opacity:0}to{opacity:1} }
+
+  /* OAIC SWEEP */
+  .sweep-warning { background:var(--black); }
+  .sweep-inner { max-width:1200px; margin:0 auto; padding:6rem 4rem; display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+  .sweep-label-alert { font-family:'DM Mono',monospace; font-size:0.56rem; letter-spacing:0.22em; color:#e74c3c; text-transform:uppercase; display:flex; align-items:center; gap:0.75rem; margin-bottom:1.5rem; }
+  .sweep-label-alert::before { content:'●'; font-size:0.5rem; animation:pulse 1.5s ease-in-out infinite; }
+  .sweep-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,2.8vw,2.8rem); font-weight:400; color:var(--white); line-height:1.2; margin-bottom:1.5rem; }
+  .sweep-title em { font-style:italic; color:var(--gold-light); }
+  .sweep-body { font-size:0.92rem; line-height:1.85; color:rgba(255,255,255,0.5); font-weight:300; margin-bottom:1.5rem; }
+  .sweep-body strong { color:rgba(255,255,255,0.8); font-weight:400; }
+  .sweep-sectors { display:flex; flex-direction:column; gap:0; border:1px solid rgba(255,255,255,0.08); margin-bottom:2rem; }
+  .sweep-sector { padding:1rem 1.5rem; border-bottom:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; gap:1rem; font-size:0.83rem; color:rgba(255,255,255,0.55); font-weight:300; transition:background 0.25s; }
+  .sweep-sector:last-child { border-bottom:none; }
+  .sweep-sector:hover { background:rgba(255,255,255,0.03); }
+  .sweep-sector::before { content:''; display:block; width:4px; height:4px; background:var(--gold); border-radius:50%; flex-shrink:0; }
+  .sweep-sector.more { font-family:'DM Mono',monospace; font-size:0.52rem; letter-spacing:0.15em; color:var(--gold); text-transform:uppercase; }
+  .sweep-sector.more::before { background:transparent; }
+  .sweep-cta { display:inline-flex; align-items:center; gap:0.75rem; font-family:'DM Mono',monospace; font-size:0.58rem; letter-spacing:0.18em; color:var(--gold); text-decoration:none; text-transform:uppercase; border:1px solid rgba(184,150,46,0.3); padding:1rem 1.75rem; transition:all 0.25s; }
+  .sweep-cta:hover { background:rgba(184,150,46,0.08); border-color:var(--gold); }
+  .stat-block { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); padding:2.25rem; margin-bottom:1rem; }
+  .stat-block.gold { border-color:rgba(184,150,46,0.3); background:rgba(184,150,46,0.04); }
+  .stat-big { font-family:'Playfair Display',serif; font-size:2.8rem; font-weight:400; color:var(--gold); line-height:1; margin-bottom:0.4rem; }
+  .stat-desc { font-size:0.82rem; color:rgba(255,255,255,0.45); font-weight:300; line-height:1.65; }
+  .stat-desc strong { color:rgba(255,255,255,0.78); font-weight:400; }
+
+  /* PROBLEM */
+  .problem { background:var(--white); }
+  .problem-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; margin-top:4rem; align-items:start; }
+  .problem-text p { font-size:0.97rem; line-height:1.9; color:var(--ink-mid); margin-bottom:1.5rem; font-weight:300; }
+  .problem-text strong { color:var(--ink); font-weight:500; }
+  .problem-text em { font-style:italic; color:var(--ink); }
+  .breach-list { display:flex; flex-direction:column; gap:1px; background:var(--rule); border:1px solid var(--rule); }
+  .breach-item { background:var(--white); padding:1.4rem 1.75rem; display:grid; grid-template-columns:50px 1fr; gap:1rem; align-items:start; transition:background 0.25s; }
+  .breach-item:hover { background:var(--off-white); }
+  .breach-flag { font-family:'DM Mono',monospace; font-size:0.5rem; letter-spacing:0.1em; color:var(--alert); text-transform:uppercase; padding-top:0.15rem; }
+  .breach-text { font-size:0.82rem; line-height:1.7; color:var(--ink-mid); font-weight:300; }
+  .breach-text strong { color:var(--ink); font-weight:500; }
+
+  /* DIFFERENCE */
+  .difference { background:var(--paper); }
+  .diff-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--rule); border:1px solid var(--rule); margin-top:3.5rem; }
+  .diff-card { background:var(--white); padding:3rem; transition:background 0.25s; }
+  .diff-card:hover { background:var(--off-white); }
+  .diff-card.dark { background:var(--black); }
+  .diff-card.dark:hover { background:#141410; }
+  .diff-num { font-family:'DM Mono',monospace; font-size:0.5rem; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:1rem; }
+  .diff-title { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:500; color:var(--ink); margin-bottom:0.75rem; line-height:1.3; }
+  .diff-card.dark .diff-title { color:var(--white); }
+  .diff-body { font-size:0.84rem; line-height:1.8; color:var(--ink-mid); font-weight:300; }
+  .diff-card.dark .diff-body { color:rgba(255,255,255,0.45); }
+  .diff-body strong { color:var(--ink); font-weight:500; }
+  .diff-card.dark .diff-body strong { color:rgba(255,255,255,0.82); }
+
+  /* SERVICES */
+  .services { background:var(--black); }
+  .services-intro { display:grid; grid-template-columns:1fr 1fr; gap:4rem; margin-bottom:5rem; align-items:end; }
+  .services-intro-right p { font-size:0.95rem; line-height:1.85; color:rgba(255,255,255,0.42); font-weight:300; }
+  .service-category { margin-bottom:4rem; }
+  .svc-cat-header { display:flex; align-items:baseline; gap:1.5rem; margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.07); }
+  .svc-cat-num { font-family:'DM Mono',monospace; font-size:0.52rem; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; flex-shrink:0; }
+  .svc-cat-title { font-family:'Playfair Display',serif; font-size:1.35rem; font-weight:400; color:var(--white); }
+  .svc-cat-desc { font-size:0.78rem; color:rgba(255,255,255,0.32); font-weight:300; line-height:1.5; margin-left:auto; text-align:right; max-width:340px; }
+  .svc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(255,255,255,0.05); }
+  .svc-grid-2 { grid-template-columns:repeat(2,1fr); }
+  .sc { background:var(--black); padding:2.5rem; position:relative; transition:background 0.3s; overflow:hidden; }
+  .sc::after { content:''; position:absolute; bottom:0; left:0; width:100%; height:2px; background:linear-gradient(to right,var(--gold),transparent); transform:scaleX(0); transform-origin:left; transition:transform 0.4s; }
+  .sc:hover { background:#141410; }
+  .sc:hover::after { transform:scaleX(1); }
+  .sc-label { font-family:'DM Mono',monospace; font-size:0.5rem; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:1.25rem; display:flex; align-items:center; gap:0.6rem; }
+  .sc-label::before { content:''; display:block; width:14px; height:1px; background:var(--gold); }
+  .sc-title { font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:400; color:var(--white); margin-bottom:0.85rem; line-height:1.3; }
+  .sc-body { font-size:0.82rem; line-height:1.8; color:rgba(255,255,255,0.38); font-weight:300; margin-bottom:1.25rem; }
+  .sc-tags { display:flex; flex-wrap:wrap; gap:0.35rem; }
+  .sc-tag { font-family:'DM Mono',monospace; font-size:0.47rem; letter-spacing:0.1em; color:var(--gold); border:1px solid rgba(184,150,46,0.25); padding:0.25rem 0.55rem; text-transform:uppercase; }
+
+  /* INFRA */
+  .infra { background:var(--off-white); }
+  .infra-statement { font-family:'Playfair Display',serif; font-size:clamp(1.35rem,2.3vw,2.1rem); font-weight:400; color:var(--black); line-height:1.55; max-width:820px; margin:2.5rem 0 4rem; letter-spacing:-0.01em; }
+  .infra-statement em { font-style:italic; color:var(--gold); }
+  .cloud-callout { background:var(--black); padding:3rem; border-left:3px solid var(--gold); margin-bottom:3rem; }
+  .cc-label { font-family:'DM Mono',monospace; font-size:0.54rem; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:1.25rem; }
+  .cc-title { font-family:'Playfair Display',serif; font-size:1.25rem; font-weight:400; color:var(--white); margin-bottom:1rem; line-height:1.4; }
+  .cc-body { font-size:0.88rem; line-height:1.85; color:rgba(255,255,255,0.48); font-weight:300; }
+  .cc-body strong { color:rgba(255,255,255,0.82); font-weight:400; }
+  .infra-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--rule); border:1px solid var(--rule); }
+  .infra-card { background:var(--white); padding:2.5rem; transition:background 0.25s; }
+  .infra-card:hover { background:var(--off-white); }
+  .infra-num { font-family:'DM Mono',monospace; font-size:0.5rem; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:1.25rem; }
+  .infra-title { font-family:'Playfair Display',serif; font-size:1rem; font-weight:500; color:var(--black); margin-bottom:0.75rem; }
+  .infra-body { font-size:0.82rem; line-height:1.8; color:var(--ink-mid); font-weight:300; }
+
+  /* AI */
+  .ai-section { background:var(--white); }
+  .ai-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; margin-top:4rem; align-items:start; }
+  .ai-left p { font-size:0.95rem; line-height:1.9; color:var(--ink-mid); margin-bottom:1.5rem; font-weight:300; }
+  .ai-left strong { color:var(--ink); font-weight:500; }
+  .ai-products { display:flex; flex-direction:column; gap:1px; background:var(--rule); border:1px solid var(--rule); }
+  .ai-prod { background:var(--white); padding:1.9rem 2.25rem; display:grid; grid-template-columns:34px 1fr; gap:1.25rem; align-items:start; transition:background 0.25s; position:relative; }
+  .ai-prod:hover { background:var(--off-white); }
+  .ai-prod::before { content:''; position:absolute; left:0; top:0; width:3px; height:100%; background:var(--gold); opacity:0; transition:opacity 0.25s; }
+  .ai-prod:hover::before { opacity:1; }
+  .ai-prod-num { font-family:'DM Mono',monospace; font-size:0.58rem; color:var(--gold); letter-spacing:0.1em; padding-top:0.2rem; }
+  .ai-prod-title { font-family:'Playfair Display',serif; font-size:0.97rem; font-weight:500; color:var(--ink); margin-bottom:0.4rem; }
+  .ai-prod-desc { font-size:0.82rem; line-height:1.75; color:var(--ink-mid); font-weight:300; }
+  .ai-badge { display:inline-block; margin-top:0.65rem; font-family:'DM Mono',monospace; font-size:0.47rem; letter-spacing:0.15em; color:var(--gold); border:1px solid rgba(184,150,46,0.3); padding:0.28rem 0.6rem; text-transform:uppercase; }
+  .ai-timeline { margin-top:3.5rem; border:1px solid var(--rule); }
+  .ai-tl-header { background:var(--black); padding:1.25rem 2rem; font-family:'DM Mono',monospace; font-size:0.52rem; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; }
+  .tl-item { padding:1.4rem 2rem; border-bottom:1px solid var(--rule); display:grid; grid-template-columns:95px 1fr; gap:1.75rem; align-items:start; transition:background 0.25s; }
+  .tl-item:last-child { border-bottom:none; }
+  .tl-item:hover { background:var(--off-white); }
+  .tl-date { font-family:'DM Mono',monospace; font-size:0.56rem; letter-spacing:0.12em; color:var(--gold); text-transform:uppercase; padding-top:0.15rem; }
+  .tl-event { font-size:0.83rem; line-height:1.7; color:var(--ink-mid); font-weight:300; }
+  .tl-event strong { color:var(--ink); font-weight:500; }
+
+  /* PRINCIPLES */
+  .principles { background:var(--black); }
+  .principles-statement { font-family:'Playfair Display',serif; font-size:clamp(1.3rem,2.2vw,1.95rem); font-weight:400; color:var(--white); line-height:1.6; max-width:780px; margin:2.5rem 0 5rem; }
+  .principles-statement em { font-style:italic; color:var(--gold-light); }
+  .princ-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(255,255,255,0.05); }
+  .princ-card { background:var(--black); padding:3rem 2.5rem; border-bottom:2px solid transparent; transition:background 0.3s,border-color 0.3s; }
+  .princ-card:hover { background:#141410; border-bottom-color:var(--gold); }
+  .princ-num { font-family:'DM Mono',monospace; font-size:0.5rem; letter-spacing:0.22em; color:var(--gold); text-transform:uppercase; margin-bottom:1.5rem; }
+  .princ-title { font-family:'Playfair Display',serif; font-size:1.08rem; font-weight:400; color:var(--white); margin-bottom:0.85rem; line-height:1.3; }
+  .princ-body { font-size:0.82rem; line-height:1.8; color:rgba(255,255,255,0.38); font-weight:300; }
+
+  /* SECTORS */
+  .sectors { background:var(--white); }
+  .sectors-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--rule); border:1px solid var(--rule); margin-top:4rem; }
+  .sector-card { background:var(--white); padding:2.25rem 2rem; transition:background 0.25s; position:relative; overflow:hidden; }
+  .sector-card::before { content:''; position:absolute; top:0; left:0; width:100%; height:2px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform 0.35s; }
+  .sector-card:hover { background:var(--off-white); }
+  .sector-card:hover::before { transform:scaleX(1); }
+  .sector-name { font-family:'Playfair Display',serif; font-size:0.95rem; font-weight:500; color:var(--ink); margin-bottom:0.6rem; }
+  .sector-desc { font-size:0.78rem; line-height:1.75; color:var(--ink-mid); font-weight:300; }
+
+  /* ENGAGEMENT */
+  .engagement { background:var(--paper); }
+  .eng-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:4rem; }
+  .eng-card { background:var(--white); border:1px solid var(--rule); padding:3rem 2.5rem; }
+  .eng-card.featured { background:var(--black); border-color:var(--black); }
+  .eng-label { font-family:'DM Mono',monospace; font-size:0.52rem; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:1.5rem; }
+  .eng-title { font-family:'Playfair Display',serif; font-size:1.25rem; font-weight:400; color:var(--ink); margin-bottom:0.4rem; }
+  .eng-card.featured .eng-title { color:var(--white); }
+  .eng-model { font-family:'DM Mono',monospace; font-size:0.54rem; letter-spacing:0.12em; color:var(--ink-light); text-transform:uppercase; margin-bottom:2rem; }
+  .eng-card.featured .eng-model { color:rgba(255,255,255,0.28); }
+  .eng-items { list-style:none; display:flex; flex-direction:column; gap:0.65rem; margin-bottom:2.25rem; }
+  .eng-items li { font-size:0.83rem; line-height:1.6; color:var(--ink-mid); padding-left:1.1rem; position:relative; font-weight:300; }
+  .eng-card.featured .eng-items li { color:rgba(255,255,255,0.48); }
+  .eng-items li::before { content:'✓'; position:absolute; left:0; color:var(--gold); font-size:0.65rem; }
+  .btn-eng { display:block; text-align:center; text-decoration:none; font-family:'DM Sans',sans-serif; font-size:0.73rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; padding:0.9rem 1.25rem; border:1px solid var(--rule-dark); color:var(--ink); transition:all 0.25s; }
+  .btn-eng:hover { background:var(--black); color:var(--white); border-color:var(--black); }
+  .eng-card.featured .btn-eng { background:var(--gold); color:var(--black); border-color:var(--gold); }
+  .eng-card.featured .btn-eng:hover { background:var(--gold-light); border-color:var(--gold-light); }
+
+  /* PRESENCE */
+  .presence { background:var(--white); }
+  .presence-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--rule); border:1px solid var(--rule); margin-top:4rem; }
+  .pres-card { background:var(--white); padding:2rem 1.75rem; transition:background 0.25s; }
+  .pres-card:hover { background:var(--off-white); }
+  .pres-city { font-family:'Playfair Display',serif; font-size:0.95rem; font-weight:500; color:var(--ink); margin-bottom:0.3rem; }
+  .pres-status { font-family:'DM Mono',monospace; font-size:0.5rem; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.75rem; }
+  .s-hq { color:var(--gold); } .s-active { color:#2ecc71; } .s-planned { color:var(--ink-light); } .s-eu { color:#4a90d9; }
+  .pres-note { font-size:0.75rem; color:var(--ink-mid); line-height:1.6; font-weight:300; }
+
+  /* CONTACT */
+  .contact { background:var(--black); }
+  .contact-layout { display:grid; grid-template-columns:1fr 1fr; gap:6rem; margin-top:4rem; }
+  .contact-info { display:flex; flex-direction:column; gap:1.75rem; }
+  .contact-detail { border-bottom:1px solid rgba(255,255,255,0.07); padding-bottom:1.75rem; }
+  .cd-label { font-family:'DM Mono',monospace; font-size:0.52rem; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:0.45rem; }
+  .cd-value { font-size:0.9rem; color:rgba(255,255,255,0.58); line-height:1.65; font-weight:300; }
+  .contact-form { display:flex; flex-direction:column; gap:1.1rem; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .form-group { display:flex; flex-direction:column; gap:0.4rem; }
+  .form-group label { font-family:'DM Mono',monospace; font-size:0.5rem; letter-spacing:0.18em; color:rgba(255,255,255,0.33); text-transform:uppercase; }
+  .form-group input, .form-group select, .form-group textarea { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); color:var(--white); font-family:'DM Sans',sans-serif; font-size:0.88rem; font-weight:300; padding:0.85rem 1.05rem; outline:none; transition:border-color 0.25s,background 0.25s; appearance:none; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--gold); background:rgba(184,150,46,0.04); }
+  .form-group input::placeholder, .form-group textarea::placeholder { color:rgba(255,255,255,0.18); font-style:italic; }
+  .form-group textarea { resize:none; min-height:105px; }
+  .form-group select option { background:#1a1a16; color:var(--white); }
+  .btn-form { background:var(--gold); color:var(--black); font-family:'DM Sans',sans-serif; font-size:0.75rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; padding:1.05rem 2.5rem; border:none; cursor:pointer; transition:background 0.25s; align-self:flex-start; }
+  .btn-form:hover { background:var(--gold-light); }
+
+  /* FOOTER */
+  footer { background:#080807; padding:2.75rem 4rem; display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.05); flex-wrap:wrap; gap:1.5rem; }
+  .footer-brand { display:flex; align-items:baseline; text-decoration:none; }
+  .footer-sov { font-family:'DM Sans',sans-serif; font-weight:300; font-size:0.95rem; color:rgba(255,255,255,0.38); }
+  .footer-sure { font-family:'Playfair Display',serif; font-weight:500; font-size:0.95rem; color:var(--gold); }
+  .footer-meta { font-family:'DM Mono',monospace; font-size:0.52rem; letter-spacing:0.12em; color:rgba(255,255,255,0.2); text-transform:uppercase; }
+  .footer-links { display:flex; gap:1.75rem; list-style:none; }
+  .footer-links a { font-family:'DM Mono',monospace; font-size:0.52rem; letter-spacing:0.15em; color:rgba(255,255,255,0.22); text-decoration:none; text-transform:uppercase; transition:color 0.25s; }
+  .footer-links a:hover { color:var(--gold); }
+
+  /* MOBILE */
+  @media(max-width:960px){
+    nav{padding:0 1.5rem} .nav-sub{display:none} .nav-links{gap:1.25rem}
+    .alert-banner{padding:0.85rem 1.5rem;flex-wrap:wrap;justify-content:center;gap:0.5rem;text-align:center}
+    .hero{grid-template-columns:1fr} .hero-right{padding:3rem 2rem} .hero-left{padding:5rem 2rem 4rem}
+    .section-inner{padding:5rem 2rem}
+    .sweep-inner{grid-template-columns:1fr;gap:3rem;padding:4rem 2rem}
+    .problem-grid,.ai-grid,.contact-layout{grid-template-columns:1fr;gap:3rem}
+    .services-intro{grid-template-columns:1fr;gap:2rem}
+    .svc-grid,.princ-grid{grid-template-columns:1fr} .svc-grid-2{grid-template-columns:1fr}
+    .sectors-grid{grid-template-columns:repeat(2,1fr)} .eng-grid{grid-template-columns:1fr}
+    .infra-grid,.diff-grid{grid-template-columns:1fr} .presence-grid{grid-template-columns:repeat(2,1fr)}
+    .form-row{grid-template-columns:1fr}
+    footer{flex-direction:column;text-align:center} .footer-links{flex-wrap:wrap;justify-content:center}
+    .trust-bar{padding:1rem 1.5rem}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="nav-brand">
+    <span class="nav-sov">sov</span><span class="nav-sure">Sure</span>
+    <span class="nav-sub">Sovereign Data Advisory &amp; Infrastructure</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#infrastructure">Infrastructure</a></li>
+    <li><a href="#ai">Sovereign AI</a></li>
+    <li><a href="#sectors">Sectors</a></li>
+    <li><a href="#contact" class="nav-cta">Enquire</a></li>
+  </ul>
+</nav>
+
+<div class="alert-banner">
+  <div class="alert-dot"></div>
+  <p><strong>OAIC 2026 Enforcement Sweep — Active Now:</strong> 60 organisations across six sectors under compliance review. Penalties up to <strong>AUD $66,000 per infringement.</strong> Automated decision-making disclosures mandatory <strong>December 2026.</strong></p>
+  <a href="#sweep" class="alert-link">Is your organisation ready? →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-left">
+    <p class="hero-eyebrow">End-to-End Data Sovereignty</p>
+    <h1 class="hero-title">Compliance.<br>Infrastructure.<br><em>Certainty.</em></h1>
+    <p class="hero-body">sovSure is Australia's end-to-end data sovereignty firm. We assess your obligations, migrate your data onto sovereign infrastructure, implement your compliance framework, deploy your private AI — and maintain it all, ongoing. One firm. No gaps. No handoffs.</p>
+    <div class="hero-distinction">
+      <p><strong>We practise what we advise.</strong> sovSure operates exclusively on sovereign Australian infrastructure. No US cloud. No third-party data processors. Every system we build for clients is built to the same standard we hold ourselves to.</p>
+    </div>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Request Assessment</a>
+      <a href="#difference" class="btn-secondary">How We Work</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hcard">
+      <p class="hcard-label">The Gap Most Firms Miss</p>
+      <p class="hcard-title">A compliance report is not compliance.</p>
+      <p class="hcard-desc">Knowing you are in breach of the Privacy Act 1988 does not fix the breach. sovSure identifies every obligation — then builds the infrastructure, policies, and systems that meet them. In one engagement. With one firm responsible for the outcome.</p>
+    </div>
+    <div class="hcard">
+      <p class="hcard-label">Australian &amp; European Law</p>
+      <p class="hcard-title">Dual-jurisdiction expertise — genuinely held.</p>
+      <p class="hcard-desc">Few Australian advisory firms hold working knowledge of both the APP framework and GDPR (EU) 2016/679. sovSure operates across both, for organisations that handle Australian and EU personal data simultaneously.</p>
+    </div>
+    <div class="hcard">
+      <p class="hcard-label">Sovereign AI</p>
+      <p class="hcard-title">AI that never leaves your jurisdiction.</p>
+      <p class="hcard-desc">Every time your organisation sends a query to a US AI provider, you are disclosing that information to a foreign company under foreign law. sovSure deploys private AI agents on Australian servers — zero US processing, zero exposure.</p>
+    </div>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <span class="trust-label">Aligned with</span>
+  <div class="trust-sep"></div>
+  <div class="trust-items">
+    <span class="trust-item">OAIC Regulatory Standards</span>
+    <span class="trust-item">Privacy Act 1988 (Cth) incl. 2024 Amendments</span>
+    <span class="trust-item">GDPR (EU) 2016/679</span>
+    <span class="trust-item">NAIC Guidance for AI Adoption 2025</span>
+    <span class="trust-item">Australian Government PSPF</span>
+    <span class="trust-item">APRA CPS 234</span>
+    <span class="trust-item">ISO/IEC 27001</span>
+    <span class="trust-item">Austrade Export Compliance</span>
+    <span class="trust-item">DISP</span>
+  </div>
+</div>
+
+<!-- OAIC SWEEP -->
+<section class="sweep-warning" id="sweep">
+  <div class="sweep-inner">
+    <div>
+      <p class="sweep-label-alert">Active Enforcement — 2026</p>
+      <h2 class="sweep-title">The OAIC is <em>already inside</em> the room.</h2>
+      <p class="sweep-body">In January 2026, the Office of the Australian Information Commissioner launched Australia's first-ever proactive compliance sweep — targeting <strong>approximately 60 organisations</strong> across six sectors identified as high-risk for over-collection of personal information in person. This is not a warning of future action. It is active enforcement, now.</p>
+      <p class="sweep-body">The sweep assesses compliance with <strong>Australian Privacy Principle 1.4</strong> — the requirement to maintain a transparent, accurate, and compliant privacy policy. Non-compliant organisations face infringement notices and penalties of <strong>up to AUD $66,000 per infringement</strong>, with civil penalties escalating to AUD $50 million for serious or persistent breaches.</p>
+      <p class="sweep-body">The OAIC has also signalled continued focus through 2026 on <strong>facial recognition, biometric data, and automated decision-making</strong>, following landmark enforcement determinations against Bunnings Group (2024) and Kmart Australia (2025). New disclosure obligations for automated decision-making under amended APPs 1.7–1.9 take effect <strong>December 2026</strong>.</p>
+      <div class="sweep-sectors">
+        <div class="sweep-sector">Licensed venues — ID collection at entry</div>
+        <div class="sweep-sector">Pharmacies and chemists — ID and health information</div>
+        <div class="sweep-sector">Real estate agents — personal data at open inspections</div>
+        <div class="sweep-sector">Car rental companies — identity and payment data</div>
+        <div class="sweep-sector">Car dealerships — personal information for test drives</div>
+        <div class="sweep-sector">Retail and hospitality — loyalty programmes, in-person collection, biometrics</div>
+        <div class="sweep-sector more">Broader enforcement applies to all APP entities — your sector may be next</div>
+      </div>
+      <a href="#contact" class="sweep-cta">Request an urgent compliance review →</a>
+    </div>
+    <div>
+      <div class="stat-block gold">
+        <p class="stat-big">$50M</p>
+        <p class="stat-desc"><strong>Maximum civil penalty</strong> under the Privacy and Other Legislation Amendment Act 2024 — the greater of AUD $50 million, 3× the benefit obtained, or 30% of adjusted annual turnover.</p>
+      </div>
+      <div class="stat-block">
+        <p class="stat-big">$66K</p>
+        <p class="stat-desc"><strong>Per-infringement penalty</strong> for failure to maintain a compliant privacy policy — the minimum enforcement tool now available to the OAIC without a formal investigation.</p>
+      </div>
+      <div class="stat-block">
+        <p class="stat-big">Dec '26</p>
+        <p class="stat-desc"><strong>Automated decision-making disclosure obligations</strong> come into force under amended APPs 1.7–1.9. Any organisation using AI or automated systems that significantly affect individuals must disclose this in their privacy policy.</p>
+      </div>
+      <div class="stat-block">
+        <p class="stat-big">10 Jun '25</p>
+        <p class="stat-desc"><strong>Australia's statutory privacy tort in force.</strong> Individuals can now sue for serious invasions of privacy without proving financial damage. Emotional distress alone is sufficient grounds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-rule"></div>
+
+<!-- THE PROBLEM -->
+<section class="problem" id="problem">
+  <div class="section-inner">
+    <p class="section-label reveal">The Infrastructure Problem</p>
+    <h2 class="section-title reveal">Your data is almost certainly<br>stored in breach of Australian law.</h2>
+    <div class="problem-grid">
+      <div class="problem-text reveal">
+        <p>Most Australian organisations — including large, sophisticated ones — are storing personal information on infrastructure that directly violates the Privacy Act 1988 (Cth) and, where EU clients are involved, the GDPR.</p>
+        <p><strong>AWS, Microsoft Azure, Google Cloud, Gmail, Microsoft 365, Slack, and the majority of US-headquartered SaaS platforms</strong> store and process data subject to US jurisdiction — including the <em>CLOUD Act 2018</em>, which grants US authorities access to data held by American companies regardless of where servers are physically located.</p>
+        <p>Australian Privacy Principle 8 requires that before transferring personal information overseas, an organisation must take reasonable steps to ensure the recipient will handle it in accordance with the APPs. <strong>No major US cloud provider satisfies this requirement by default.</strong> The GDPR imposes equivalent restrictions on transfers outside the EEA without adequate safeguards.</p>
+        <p>This is not theoretical. The OAIC is actively enforcing cross-border transfer obligations, and the 2024 amendments have expanded its enforcement toolkit significantly. Choosing the "Australian data centre" option from a US provider does not solve this problem — if the company is subject to US jurisdiction, so is your data.</p>
+      </div>
+      <div class="breach-list reveal">
+        <div class="breach-item"><span class="breach-flag">Breach</span><div class="breach-text"><strong>AWS / Azure / Google Cloud</strong> — US-jurisdiction cloud storage of Australian personal information without adequate APP 8 safeguards or GDPR Chapter V transfer mechanisms. "Australian data centres" do not resolve this.</div></div>
+        <div class="breach-item"><span class="breach-flag">Breach</span><div class="breach-text"><strong>Gmail / Microsoft 365</strong> — Business email containing personal information processed on US-controlled infrastructure. Metadata scanning by providers creates additional disclosure exposure.</div></div>
+        <div class="breach-item"><span class="breach-flag">Breach</span><div class="breach-text"><strong>US-based AI tools</strong> — Sending employee queries, client data, or internal documents to ChatGPT, Copilot, Gemini, or any US-hosted AI constitutes an overseas disclosure of potentially sensitive information under APP 8.</div></div>
+        <div class="breach-item"><span class="breach-flag">Breach</span><div class="breach-text"><strong>Offshore outsourcing</strong> — Customer service, data entry, or any function involving personal information handled by overseas contractors without compliant data processing agreements in place.</div></div>
+        <div class="breach-item"><span class="breach-flag">Breach</span><div class="breach-text"><strong>Third-party analytics and CRM</strong> — Platforms exporting behavioural or personal data to US-headquartered vendors without adequate disclosure, consent, or contractual protections.</div></div>
+        <div class="breach-item"><span class="breach-flag">Risk</span><div class="breach-text"><strong>Biometric and facial recognition data</strong> — Any deployment of FRT, fingerprint scanning, or biometric authentication without explicit informed consent, a written governance policy, and compliant data handling. Active OAIC enforcement focus in 2025–2026.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-rule"></div>
+
+<!-- THE SOVSURE DIFFERENCE -->
+<section class="difference" id="difference">
+  <div class="section-inner">
+    <p class="section-label reveal">What Makes Us Different</p>
+    <h2 class="section-title reveal">End-to-end means the problem<br>is solved. Not reported.</h2>
+    <p class="section-sub reveal">Other compliance firms give you a document. sovSure gives you a compliant organisation — with the infrastructure, systems, and ongoing management to stay that way.</p>
+    <div class="diff-grid">
+      <div class="diff-card reveal">
+        <p class="diff-num">01 — Assess</p>
+        <p class="diff-title">We identify every breach, obligation, and gap across your entire operation.</p>
+        <p class="diff-body">Full audit of your data flows, storage infrastructure, vendor relationships, privacy policies, staff practices, and AI usage. Mapped against the APPs, GDPR, PSPF, and any sector-specific frameworks that apply. <strong>You receive a complete picture of your exposure — every gap prioritised by legal risk and urgency.</strong></p>
+      </div>
+      <div class="diff-card reveal">
+        <p class="diff-num">02 — Migrate</p>
+        <p class="diff-title">We move your data off non-compliant US infrastructure and onto sovereign Australian servers.</p>
+        <p class="diff-body">sovSure manages the full migration of your data, email, document storage, and operational systems from US-jurisdiction providers to <strong>sovereign Australian infrastructure</strong>. We handle the technical transition, vendor contract exits, and continuity planning. Your operations do not pause.</p>
+      </div>
+      <div class="diff-card dark reveal">
+        <p class="diff-num">03 — Implement</p>
+        <p class="diff-title">We build and install the policies, systems, and governance your organisation needs to stay compliant.</p>
+        <p class="diff-body">Privacy policies, data handling procedures, breach response protocols, vendor agreements, staff training, AI governance frameworks, and board reporting — all <strong>drafted and implemented</strong> by sovSure. Not recommendations for you to action. Completed, operational deliverables from day one.</p>
+      </div>
+      <div class="diff-card dark reveal">
+        <p class="diff-num">04 — Maintain</p>
+        <p class="diff-title">We operate your sovereign infrastructure on an ongoing basis — so you never chase another vendor.</p>
+        <p class="diff-body">sovSure provides <strong>ongoing managed hosting</strong> on private, sovereign Australian servers — including email, document storage, and AI agents. One firm. Complete accountability. <strong>Regulatory monitoring included</strong>, so your compliance posture evolves with the law — proactively, not reactively.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="services-intro">
+      <div>
+        <p class="section-label reveal" style="color:var(--gold)">What We Deliver</p>
+        <h2 class="section-title light reveal">The full stack.<br>Under one roof.</h2>
+      </div>
+      <div class="services-intro-right reveal">
+        <p>sovSure is a single point of accountability for your entire data sovereignty posture — from the first regulatory gap through to compliant infrastructure and ongoing hosting. No referrals to third-party IT providers. No compliance report that leaves you to figure out implementation. One engagement. One firm. The outcome delivered.</p>
+      </div>
+    </div>
+
+    <div class="service-category reveal">
+      <div class="svc-cat-header">
+        <span class="svc-cat-num">01</span>
+        <h3 class="svc-cat-title">Compliance Advisory</h3>
+        <p class="svc-cat-desc">Regulatory assessment, documentation, and legal defensibility.</p>
+      </div>
+      <div class="svc-grid">
+        <div class="sc">
+          <p class="sc-label">Diagnostic</p>
+          <h4 class="sc-title">Privacy &amp; Sovereignty Audit</h4>
+          <p class="sc-body">Full gap analysis across the Australian Privacy Principles, GDPR, PSPF, and sector-specific obligations. Maps every data flow, storage location, and vendor relationship against your actual legal exposure. Produces a prioritised remediation roadmap — specific, actionable, and legally grounded.</p>
+          <div class="sc-tags"><span class="sc-tag">APP 1–13</span><span class="sc-tag">GDPR Ch. II</span><span class="sc-tag">PSPF</span><span class="sc-tag">OAIC Aligned</span></div>
+        </div>
+        <div class="sc">
+          <p class="sc-label">Documentation</p>
+          <h4 class="sc-title">Policy &amp; Procedure Drafting</h4>
+          <p class="sc-body">Privacy policies, data handling procedures, breach response plans, vendor data processing agreements, AI usage disclosures, and automated decision-making governance. Drafted for legal defensibility and operational use — written so staff can follow them, not just lawyers can read them.</p>
+          <div class="sc-tags"><span class="sc-tag">Privacy Policy</span><span class="sc-tag">DPA Templates</span><span class="sc-tag">Breach Protocol</span><span class="sc-tag">AI Disclosure</span></div>
+        </div>
+        <div class="sc">
+          <p class="sc-label">Training</p>
+          <h4 class="sc-title">Staff &amp; Executive Training</h4>
+          <p class="sc-body">Role-specific privacy training across operational staff, technical teams, and executive leadership. Satisfies OAIC expectations of ongoing organisational privacy culture. Board briefings on regulatory exposure, fiduciary obligations under the 2024 amendments, and AI governance responsibilities.</p>
+          <div class="sc-tags"><span class="sc-tag">OAIC Guidance</span><span class="sc-tag">Executive Briefing</span><span class="sc-tag">All Staff</span><span class="sc-tag">AI Governance</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-category reveal">
+      <div class="svc-cat-header">
+        <span class="svc-cat-num">02</span>
+        <h3 class="svc-cat-title">Sovereign Infrastructure</h3>
+        <p class="svc-cat-desc">Migration, hosting, and ongoing sovereign operations — fully managed.</p>
+      </div>
+      <div class="svc-grid">
+        <div class="sc">
+          <p class="sc-label">Migration</p>
+          <h4 class="sc-title">Cloud &amp; Email Sovereignty Migration</h4>
+          <p class="sc-body">Full managed transition from US-jurisdiction cloud and email platforms to sovereign Australian infrastructure. sovSure handles the entire migration — data transfer, system configuration, vendor contract exits, staff transition to new platforms, and continuity planning. You remain operational throughout. We do not hand you instructions. We do the work.</p>
+          <div class="sc-tags"><span class="sc-tag">AWS Exit</span><span class="sc-tag">Email Migration</span><span class="sc-tag">Document Storage</span><span class="sc-tag">Zero Downtime</span></div>
+        </div>
+        <div class="sc">
+          <p class="sc-label">Hosting</p>
+          <h4 class="sc-title">Managed Sovereign Hosting</h4>
+          <p class="sc-body">Ongoing hosting of your email, document storage, operational systems, and AI agents on private Australian servers — managed by sovSure. Data never leaves Australian jurisdiction. No US vendors in the chain. Single accountable provider with full audit logging, security monitoring, and regulatory alignment included.</p>
+          <div class="sc-tags"><span class="sc-tag">Private Server</span><span class="sc-tag">AU Jurisdiction</span><span class="sc-tag">Managed</span><span class="sc-tag">Audit Logging</span></div>
+        </div>
+        <div class="sc">
+          <p class="sc-label">Cross-Border</p>
+          <h4 class="sc-title">EU–AU Cross-Border Compliance</h4>
+          <p class="sc-body">For Australian organisations receiving EU personal data or operating with EU-based clients. Standard Contractual Clauses, adequacy assessments, Data Protection Officer obligations under GDPR Article 37, binding corporate rules, and dual-framework harmonisation across APP and GDPR simultaneously.</p>
+          <div class="sc-tags"><span class="sc-tag">SCCs</span><span class="sc-tag">BCRs</span><span class="sc-tag">DPO</span><span class="sc-tag">Adequacy Review</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-category reveal">
+      <div class="svc-cat-header">
+        <span class="svc-cat-num">03</span>
+        <h3 class="svc-cat-title">Sovereign AI</h3>
+        <p class="svc-cat-desc">Private, compliant AI agents on Australian infrastructure — configured by your policies, inaccessible to all third parties.</p>
+      </div>
+      <div class="svc-grid svc-grid-2">
+        <div class="sc">
+          <p class="sc-label">Deployment</p>
+          <h4 class="sc-title">Private Sovereign AI Agent Setup</h4>
+          <p class="sc-body">sovSure deploys AI agents on private servers within Australian jurisdiction — accessible only to your organisation. No data is processed by US AI providers. No queries leave your sovereign environment. We configure the AI with your internal policies, procedures, and regulatory obligations from day one — so every response is governed by your rules, not generic model defaults.</p>
+          <div class="sc-tags"><span class="sc-tag">Private Server</span><span class="sc-tag">Policy-Governed</span><span class="sc-tag">OAIC Compliant</span><span class="sc-tag">No US Processing</span></div>
+        </div>
+        <div class="sc">
+          <p class="sc-label">Governance</p>
+          <h4 class="sc-title">AI Compliance &amp; Governance Programme</h4>
+          <p class="sc-body">Full preparation for the December 2026 automated decision-making disclosure requirements under new APPs 1.7–1.9. AI usage audit, privacy policy amendments, staff governance framework, and alignment with the NAIC Guidance for AI Adoption (October 2025). Government clients: APS AI Plan and DTA Policy v2.0 (December 2025) alignment included.</p>
+          <div class="sc-tags"><span class="sc-tag">APP 1.7–1.9</span><span class="sc-tag">NAIC AI6</span><span class="sc-tag">APS AI Plan</span><span class="sc-tag">Dec 2026 Ready</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-category reveal">
+      <div class="svc-cat-header">
+        <span class="svc-cat-num">04</span>
+        <h3 class="svc-cat-title">Ongoing Advisory</h3>
+        <p class="svc-cat-desc">Retainer relationships for continuous compliance oversight as your organisation and the law evolve.</p>
+      </div>
+      <div class="svc-grid svc-grid-2">
+        <div class="sc">
+          <p class="sc-label">Retainer</p>
+          <h4 class="sc-title">Regulatory Monitoring &amp; Incident Response</h4>
+          <p class="sc-body">Monthly or quarterly retainer providing responsive advice on regulatory developments, incident response, and compliance maintenance. Includes monitoring of OAIC enforcement actions, EDPB decisions, Privacy Act amendments, and AI regulatory developments relevant to your sector. You are informed before changes require action.</p>
+          <div class="sc-tags"><span class="sc-tag">Regulatory Watch</span><span class="sc-tag">Incident Response</span><span class="sc-tag">Board Reporting</span></div>
+        </div>
+        <div class="sc">
+          <p class="sc-label">By Design</p>
+          <h4 class="sc-title">Privacy &amp; Sovereignty by Design</h4>
+          <p class="sc-body">For organisations building new systems, entering new markets, or expanding data operations. sovSure advises at the design stage — before architecture is set — so that privacy is built in from the start, not retrofitted at cost. Aligns with the OAIC's endorsed principle of Privacy by Design and the secure-by-design standard sovSure applies across all its own operations.</p>
+          <div class="sc-tags"><span class="sc-tag">Privacy by Design</span><span class="sc-tag">Secure by Design</span><span class="sc-tag">New Systems</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-rule"></div>
+
+<!-- SOVEREIGN INFRASTRUCTURE -->
+<section class="infra" id="infrastructure">
+  <div class="section-inner">
+    <p class="section-label reveal">How Sovereign Infrastructure Works</p>
+    <h2 class="section-title reveal">From AWS to Australian soil.<br>Managed end-to-end by sovSure.</h2>
+    <div class="infra-statement reveal">
+      If your organisation runs on Gmail, AWS, Dropbox, Slack, or any US-headquartered platform — your data is subject to US law, regardless of where the physical servers are located. <em>sovSure fixes this end-to-end, without requiring you to hire a technical team, manage a second vendor, or pause operations.</em>
+    </div>
+    <div class="cloud-callout reveal">
+      <p class="cc-label">Why "Australian Data Centre" Options Don't Solve the Problem</p>
+      <p class="cc-title">The US CLOUD Act 2018 overrides physical server location entirely.</p>
+      <p class="cc-body">Under the Clarifying Lawful Overseas Use of Data Act (CLOUD Act 2018), US authorities can compel American technology companies to produce data stored <strong>anywhere in the world</strong> — including servers physically located in Australia. AWS, Microsoft Azure, Google Cloud, and virtually all major US SaaS providers are subject to this law. <strong>Selecting the "Australian region" in AWS does not remove your data from US legal jurisdiction.</strong> If the company holding your data is an American company, that data is reachable by US government authority — creating a direct breach of APP 8 and incompatibility with GDPR Chapter V. The only solution is infrastructure that is not subject to US jurisdiction at all.</p>
+    </div>
+    <div class="infra-grid reveal">
+      <div class="infra-card">
+        <p class="infra-num">Phase 01 — Audit</p>
+        <p class="infra-title">Full infrastructure and data flow mapping</p>
+        <p class="infra-body">sovSure maps every system that touches personal information — cloud storage, email, CRM, analytics, AI tools, payment processing, and third-party integrations. Each is assessed for sovereignty compliance and cross-border exposure under APP 8 and GDPR Chapter V.</p>
+      </div>
+      <div class="infra-card">
+        <p class="infra-num">Phase 02 — Architecture</p>
+        <p class="infra-title">Sovereign infrastructure design</p>
+        <p class="infra-body">We design your compliant infrastructure configuration — sovereign email, document management, operational storage, and AI agents. Scoped to your operational complexity. No generic template; every architecture is specific to your organisation's data flows and risk profile.</p>
+      </div>
+      <div class="infra-card">
+        <p class="infra-num">Phase 03 — Migration</p>
+        <p class="infra-title">Managed transition with zero operational downtime</p>
+        <p class="infra-body">sovSure manages the full technical migration — data transfer, system configuration, staff onboarding, vendor contract exits, and continuity testing. Your operations continue without interruption. We do not hand you a migration guide. We execute it.</p>
+      </div>
+      <div class="infra-card">
+        <p class="infra-num">Phase 04 — Documentation</p>
+        <p class="infra-title">Compliance documentation updated to reflect your new posture</p>
+        <p class="infra-body">Following migration, sovSure updates all relevant compliance documentation — privacy policies, vendor agreements, data maps, breach response protocols, and AI governance frameworks — to reflect your new sovereign infrastructure accurately.</p>
+      </div>
+      <div class="infra-card">
+        <p class="infra-num">Phase 05 — Hosting</p>
+        <p class="infra-title">Ongoing managed sovereign hosting</p>
+        <p class="infra-body">Post-migration, sovSure operates your sovereign infrastructure on a managed basis. One accountable provider for cloud, email, AI, and compliance advisory. Regular security reviews. No need to manage a separate IT firm, cloud provider, and compliance advisor simultaneously.</p>
+      </div>
+      <div class="infra-card">
+        <p class="infra-num">Phase 06 — Forward Compliance</p>
+        <p class="infra-title">Proactive alignment as regulation advances</p>
+        <p class="infra-body">Data sovereignty regulation is accelerating. sovSure monitors all relevant legislative and regulatory developments — OAIC enforcement actions, EDPB guidance, Privacy Act amendments, and AI governance updates — and proactively updates your infrastructure and documentation. You are always ahead of the compliance horizon.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-rule"></div>
+
+<!-- SOVEREIGN AI -->
+<section class="ai-section" id="ai">
+  <div class="section-inner">
+    <p class="section-label reveal">Sovereign AI</p>
+    <h2 class="section-title reveal">AI that never leaves<br>your jurisdiction — or your control.</h2>
+    <p class="section-sub reveal">Every query sent to a US-hosted AI is a disclosure of that information to a foreign company operating under foreign law. For health, legal, financial, government, and defence organisations, this is not a grey area. It is a breach.</p>
+    <div class="ai-grid">
+      <div class="ai-left reveal">
+        <p>sovSure builds and deploys <strong>private AI agents</strong> on servers hosted within Australian jurisdiction — servers that no external party, including sovSure, can access without your explicit authorisation. Your data never traverses a US network. Your queries never train a third-party model.</p>
+        <p>We configure each AI agent with your organisation's <strong>internal policies, procedures, regulatory obligations, and operational context</strong>. Every response is already framed by your governance — not generic output that requires human compliance review before it can be used.</p>
+        <p>For organisations where sending any internal information to a US AI provider creates immediate legal exposure, <strong>sovereign AI is not a premium option. It is the only compliant option.</strong></p>
+        <p>sovSure is developing proprietary in-house agentic AI capability — purpose-built for sovereign deployment, with no dependency on US model providers. This will be available to clients as a fully managed service: deployed on your private infrastructure, configured to your specific operational and regulatory requirements, and maintained by sovSure as your compliance posture and operational needs evolve.</p>
+        <div class="ai-timeline">
+          <div class="ai-tl-header">Australian AI Regulatory Timeline — Key Dates</div>
+          <div class="tl-item"><span class="tl-date">Oct 2024</span><div class="tl-event"><strong>OAIC releases dual AI guidance</strong> — for businesses using AI products, and for developers training generative AI models. Sets clear expectations for APP compliance in AI contexts including consent, secondary purpose, and sensitive information.</div></div>
+          <div class="tl-item"><span class="tl-date">Jun 2025</span><div class="tl-event"><strong>Privacy tort in force</strong> — Individuals can now sue for serious invasions of privacy without proving financial damage. AI systems that expose personal information create direct litigation risk for organisations.</div></div>
+          <div class="tl-item"><span class="tl-date">Oct 2025</span><div class="tl-event"><strong>NAIC Guidance for AI Adoption (AI6)</strong> — Six essential practices replace the Voluntary AI Safety Standard as the primary government reference for responsible AI governance in Australia.</div></div>
+          <div class="tl-item"><span class="tl-date">Dec 2025</span><div class="tl-event"><strong>APS AI Policy v2.0</strong> — All Commonwealth entities must develop strategic AI adoption plans with designated accountability for AI use cases. Mandatory requirements, not voluntary guidance.</div></div>
+          <div class="tl-item"><span class="tl-date">Early 2026</span><div class="tl-event"><strong>Australian AI Safety Institute becomes operational</strong> — Independent technical monitoring, risk assessment of advanced AI systems, and guidance on AI safety and risk for regulators and industry.</div></div>
+          <div class="tl-item"><span class="tl-date">Dec 2026</span><div class="tl-event"><strong>Automated decision-making disclosure obligations</strong> — New APPs 1.7–1.9 require all organisations to disclose in their privacy policy how personal information is used in automated systems that significantly affect individuals. All AI users must be ready by this date.</div></div>
+        </div>
+      </div>
+      <div class="ai-products reveal">
+        <div class="ai-prod"><span class="ai-prod-num">01</span><div><p class="ai-prod-title">Sovereign AI Agent Deployment</p><p class="ai-prod-desc">Private AI deployed on dedicated Australian servers accessible only to your organisation. Configured with your internal policies, regulatory obligations, and operational context from day one. No US processing. No data accessible to any external party.</p><span class="ai-badge">Zero US Exposure</span></div></div>
+        <div class="ai-prod"><span class="ai-prod-num">02</span><div><p class="ai-prod-title">Policy-Governed Configuration</p><p class="ai-prod-desc">Your AI agent is not a generic tool. It is configured with your specific regulatory obligations, internal policies, privacy requirements, and approved use boundaries — so all output is governance-compliant by design, not by review after the fact.</p><span class="ai-badge">Governance Built-In</span></div></div>
+        <div class="ai-prod"><span class="ai-prod-num">03</span><div><p class="ai-prod-title">Inaccessible Private Server</p><p class="ai-prod-desc">Your sovereign AI runs on a private server inaccessible to all third parties — including sovSure — without your authorisation. Full audit logging. No training of external models on your data. No data retention by any vendor anywhere in the chain.</p><span class="ai-badge">True Privacy by Design</span></div></div>
+        <div class="ai-prod"><span class="ai-prod-num">04</span><div><p class="ai-prod-title">December 2026 Compliance Package</p><p class="ai-prod-desc">Full preparation for automated decision-making disclosure requirements under new APPs 1.7–1.9. AI usage register, privacy policy amendments, staff governance framework, and alignment with NAIC AI6. Delivered well ahead of the December 2026 compliance deadline.</p><span class="ai-badge">Dec 2026 Ready</span></div></div>
+        <div class="ai-prod"><span class="ai-prod-num">05</span><div><p class="ai-prod-title">Managed Sovereign AI Hosting</p><p class="ai-prod-desc">Ongoing management of your private AI infrastructure — security updates, regulatory alignment as the OAIC issues new AI guidance, and capability expansion as your needs evolve. Included within sovSure's managed hosting service. One subscription. Full accountability.</p><span class="ai-badge">Fully Managed</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-rule"></div>
+
+<!-- SOVEREIGN PRINCIPLES -->
+<section class="principles" id="principles">
+  <div class="section-inner">
+    <p class="section-label reveal" style="color:var(--gold)">How We Operate</p>
+    <h2 class="section-title light reveal">We hold ourselves<br>to the standard we set for clients.</h2>
+    <div class="principles-statement reveal">
+      sovSure does not advise on data sovereignty while outsourcing its own operations to non-sovereign infrastructure. Every system we use internally — email, document storage, AI, client communications — operates under the same sovereign, privacy-by-design standard we implement for clients. <em>We are not a firm that writes compliance documents. We are a firm that lives compliance.</em>
+    </div>
+    <div class="princ-grid">
+      <div class="princ-card reveal"><p class="princ-num">Principle 01</p><p class="princ-title">Secure by Design</p><p class="princ-body">Privacy and security protections are built into the architecture of every system — not added as a layer after deployment. The design intent is always the highest achievable standard, not the regulatory minimum.</p></div>
+      <div class="princ-card reveal"><p class="princ-num">Principle 02</p><p class="princ-title">Prevention Over Remediation</p><p class="princ-body">Data breaches, regulatory penalties, and compliance failures are preventable. sovSure works forward from the regulatory horizon, not backward from an incident. The most expensive compliance engagement is the one that happens after a breach.</p></div>
+      <div class="princ-card reveal"><p class="princ-num">Principle 03</p><p class="princ-title">Full Operational Sovereignty</p><p class="princ-body">sovSure does not use US-jurisdiction cloud, email, or AI providers for any internal operations. No client data, internal data, or operational data is handled by any vendor outside Australian privacy law jurisdiction. We do not ask clients to do what we do not do ourselves.</p></div>
+      <div class="princ-card reveal"><p class="princ-num">Principle 04</p><p class="princ-title">Technology Precedes Law</p><p class="princ-body">Legislation always lags the technology that makes it necessary. sovSure advises with an understanding of where regulation is heading — not just where it currently stands. Clients who engage us today are positioned for the compliance landscape of 2027 and beyond.</p></div>
+      <div class="princ-card reveal"><p class="princ-num">Principle 05</p><p class="princ-title">Privacy as a Fundamental Right</p><p class="princ-body">sovSure holds a core belief in the privacy rights of individuals, organisations, and nations. Compliance is not the ceiling of our ambition — it is the floor. The standard we work toward is the highest achievable protection, because that is what privacy actually means.</p></div>
+      <div class="princ-card reveal"><p class="princ-num">Principle 06</p><p class="princ-title">One Firm, Full Accountability</p><p class="princ-body">When you engage sovSure, one firm is accountable for your entire data sovereignty posture — from the first audit through to ongoing infrastructure hosting. No referrals. No handoffs to third-party IT providers. No compliance gaps between advisory and implementation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section class="sectors" id="sectors">
+  <div class="section-inner">
+    <p class="section-label reveal">Who We Serve</p>
+    <h2 class="section-title reveal">Sectors</h2>
+    <p class="section-sub reveal">sovSure serves any Australian organisation with material data sovereignty obligations — across the private sector, regulated industries, and all levels of government.</p>
+    <div class="sectors-grid">
+      <div class="sector-card reveal"><h3 class="sector-name">Financial Services</h3><p class="sector-desc">ASX-listed entities, banks, super funds, and insurers under Privacy Act, APRA CPS 234, and cross-border EU client obligations.</p></div>
+      <div class="sector-card reveal"><h3 class="sector-name">Health &amp; Life Sciences</h3><p class="sector-desc">Private hospitals, pathology, aged care, and health technology under sensitive information provisions, My Health Records Act 2012, and GDPR where EU patients are involved.</p></div>
+      <div class="sector-card reveal"><h3 class="sector-name">Government &amp; Public Sector</h3><p class="sector-desc">Commonwealth and state agencies with PSPF obligations, APS AI Plan requirements, and heightened community expectations now enforceable under the 2024 amendments.</p></div>
+      <div class="sector-card reveal"><h3 class="sector-name">Legal &amp; Professional Services</h3><p class="sector-desc">Law firms, accounting practices, and consultancies handling sensitive client data where professional confidentiality obligations intersect directly with privacy law requirements.</p></div>
+      <div class="sector-card reveal"><h3 class="sector-name">Technology &amp; SaaS</h3><p class="sector-desc">Australian technology companies scaling into EU markets — requiring GDPR compliance alongside domestic APP obligations from the point of first EU market contact.</p></div>
+      <div class="sector-card reveal"><h3 class="sector-name">Defence &amp; Critical Infrastructure</h3><p class="sector-desc">DISP-registered entities and organisations under the Security of Critical Infrastructure Act 2018 (Cth) with heightened sovereignty and security requirements.</p></div>
+      <div class="sector-card reveal"><h3 class="sector-name">Retail &amp; Hospitality</h3><p class="sector-desc">Sectors under active OAIC enforcement in 2026 — loyalty programmes, in-person ID collection, facial recognition, and the overcollection of personal information in commercial settings.</p></div>
+      <div class="sector-card reveal"><h3 class="sector-name">Education &amp; Research</h3><p class="sector-desc">Universities, research institutions, and EdTech handling student data, international data-sharing arrangements, and AI usage in learning and research environments.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-rule"></div>
+
+<!-- ENGAGEMENT -->
+<section class="engagement" id="engagement">
+  <div class="section-inner">
+    <p class="section-label reveal">How to Engage</p>
+    <h2 class="section-title reveal">Three clear pathways.</h2>
+    <p class="section-sub reveal">Whether you need to understand your exposure, resolve it entirely, or maintain compliance as an ongoing relationship — sovSure has a structured engagement model for your situation.</p>
+    <div class="eng-grid">
+      <div class="eng-card reveal">
+        <p class="eng-label">Pathway 01</p>
+        <h3 class="eng-title">Assessment</h3>
+        <p class="eng-model">Fixed fee · Scoped per organisation</p>
+        <ul class="eng-items">
+          <li>Full APP and/or GDPR gap analysis</li>
+          <li>Data flow and storage mapping</li>
+          <li>Vendor sovereignty assessment</li>
+          <li>AI usage and disclosure audit</li>
+          <li>Biometric and FRT exposure review</li>
+          <li>Prioritised remediation roadmap</li>
+          <li>Executive briefing on findings</li>
+        </ul>
+        <a href="#contact" class="btn-eng">Request Scope</a>
+      </div>
+      <div class="eng-card featured reveal">
+        <p class="eng-label">Pathway 02 — Recommended</p>
+        <h3 class="eng-title">Full Sovereignty Programme</h3>
+        <p class="eng-model">Project fee · Assessment + infrastructure + ongoing</p>
+        <ul class="eng-items">
+          <li>Everything in Pathway 01</li>
+          <li>Sovereign infrastructure migration</li>
+          <li>Email and cloud exit from US jurisdiction</li>
+          <li>Policy and procedure drafting — implemented</li>
+          <li>Private sovereign AI deployment and configuration</li>
+          <li>Staff and executive training</li>
+          <li>Vendor contract review and amendment</li>
+          <li>Live breach response protocol</li>
+          <li>December 2026 AI disclosure compliance</li>
+          <li>Ongoing managed hosting included</li>
+        </ul>
+        <a href="#contact" class="btn-eng">Enquire Now</a>
+      </div>
+      <div class="eng-card reveal">
+        <p class="eng-label">Pathway 03</p>
+        <h3 class="eng-title">Retainer Advisory</h3>
+        <p class="eng-model">Monthly · Continuous compliance relationship</p>
+        <ul class="eng-items">
+          <li>Regulatory monitoring and alerts</li>
+          <li>Incident response guidance</li>
+          <li>Periodic compliance review</li>
+          <li>Infrastructure and policy maintenance</li>
+          <li>AI governance as regulation evolves</li>
+          <li>Board and executive reporting</li>
+          <li>Annual full-scope review</li>
+        </ul>
+        <a href="#contact" class="btn-eng">Request Scope</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESENCE -->
+<section class="presence" id="presence">
+  <div class="section-inner">
+    <p class="section-label reveal">Where We Operate</p>
+    <h2 class="section-title reveal">National presence. European reach.</h2>
+    <p class="section-sub reveal">sovSure is headquartered in Melbourne with active contacts in Sydney and Brisbane, a planned government and defence headquarters in Canberra, and cross-border advisory capability across Europe. Advisory engagements are delivered in person and remotely across all Australian jurisdictions.</p>
+    <div class="presence-grid">
+      <div class="pres-card reveal"><p class="pres-city">Melbourne</p><p class="pres-status s-hq">● Headquarters</p><p class="pres-note">Primary operations, compliance advisory, and sovereign infrastructure management.</p></div>
+      <div class="pres-card reveal"><p class="pres-city">Canberra</p><p class="pres-status s-planned">○ Planned HQ</p><p class="pres-note">Future government and defence sector headquarters. Active contacts in the capital territory.</p></div>
+      <div class="pres-card reveal"><p class="pres-city">Sydney &amp; Brisbane</p><p class="pres-status s-active">● Active</p><p class="pres-note">Active business contacts. On-site advisory available by arrangement.</p></div>
+      <div class="pres-card reveal"><p class="pres-city">All Major Cities</p><p class="pres-status s-active">● National</p><p class="pres-note">In-person attendance anywhere in Australia by arrangement. Willing to travel for the right engagements.</p></div>
+      <div class="pres-card reveal"><p class="pres-city">Europe</p><p class="pres-status s-eu">● By Arrangement</p><p class="pres-note">EU cross-border compliance advisory. In-person European engagements available by appointment.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-rule"></div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <p class="section-label reveal" style="color:var(--gold)">Get Started</p>
+    <h2 class="section-title light reveal">Request an Assessment</h2>
+    <p class="section-sub light reveal">Tell us about your organisation and where you are in your compliance journey. We respond within two business days with a clear proposal or a scoping call. Urgent matters — including OAIC notices — accommodated same day on request.</p>
+    <div class="contact-layout">
+      <div class="contact-info reveal">
+        <div class="contact-detail"><p class="cd-label">Headquarters</p><p class="cd-value">Melbourne, Victoria, Australia<br>Sovereign infrastructure operated nationally</p></div>
+        <div class="contact-detail"><p class="cd-label">National Presence</p><p class="cd-value">Melbourne · Canberra (planned) · Sydney · Brisbane<br>All major Australian cities by arrangement</p></div>
+        <div class="contact-detail"><p class="cd-label">Cross-Border Advisory</p><p class="cd-value">Australian and European data sovereignty<br>EU in-person engagements by arrangement</p></div>
+        <div class="contact-detail"><p class="cd-label">Response Time</p><p class="cd-value">Within two business days standard<br>Same-day response for urgent regulatory matters</p></div>
+        <div class="contact-detail"><p class="cd-label">Engagement Models</p><p class="cd-value">Fixed-fee assessment · Full sovereignty programme<br>Monthly retainer · Managed sovereign hosting</p></div>
+      </div>
+      <div class="contact-form reveal">
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="Given name"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Family name"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Organisation</label><input type="text" placeholder="Organisation name"></div>
+          <div class="form-group"><label>Role / Title</label><input type="text" placeholder="Your position"></div>
+        </div>
+        <div class="form-group"><label>Work Email</label><input type="email" placeholder="Work email address"></div>
+        <div class="form-group">
+          <label>Primary Need</label>
+          <select>
+            <option value="" disabled selected>Select your situation</option>
+            <option>Urgent — OAIC sweep notice received</option>
+            <option>Urgent — data breach or incident</option>
+            <option>Assessment — understand our current exposure</option>
+            <option>Full Sovereignty Programme — assessment + infrastructure</option>
+            <option>Cloud / Email Migration to Australian jurisdiction</option>
+            <option>Sovereign AI Deployment</option>
+            <option>AI Governance — December 2026 compliance</option>
+            <option>Cross-Border EU–AU Compliance</option>
+            <option>Ongoing Retainer Advisory</option>
+            <option>Not yet sure — need initial guidance</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Tell us about your organisation and compliance needs</label><textarea placeholder="Organisation size, current infrastructure (AWS, Gmail, etc.), regulatory concerns, any notices received, urgency…"></textarea></div>
+        <button class="btn-form">Submit Enquiry</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="#top" class="footer-brand"><span class="footer-sov">sov</span><span class="footer-sure">Sure</span></a>
+  <span class="footer-meta">© 2026 sovSure Pty Ltd · Melbourne, Australia · ABN [PLACEHOLDER]</span>
+  <ul class="footer-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#infrastructure">Infrastructure</a></li>
+    <li><a href="#ai">Sovereign AI</a></li>
+    <li><a href="#sectors">Sectors</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#">Privacy Policy</a></li>
+  </ul>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 55);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.06 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
